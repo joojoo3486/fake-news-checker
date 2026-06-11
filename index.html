@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뉴스 진위 가능성 분석기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero" id="heroCard">
+      <div class="badge">무료 간단 버전</div>
+      <div class="news-icon">📰</div>
+      <h1>뉴스 판별 도우미</h1>
+      <p>그림을 눌러 뉴스 내용을 붙여넣고<br />가짜뉴스 의심도를 확인해보세요.</p>
+      <button class="start-btn">신문 그림 누르기</button>
+    </section>
+
+    <section class="panel hidden" id="inputPanel">
+      <button class="back-btn" id="backBtn">← 처음으로</button>
+      <h2>뉴스 텍스트 입력</h2>
+      <p class="guide">기사 제목이나 본문을 붙여넣으세요.</p>
+      <textarea id="newsText" placeholder="예: 정부가 오늘 발표한 자료에 따르면..." rows="10"></textarea>
+      <button class="analyze-btn" id="analyzeBtn">AI처럼 분석하기</button>
+    </section>
+
+    <section class="result hidden" id="resultPanel">
+      <h2>분석 결과</h2>
+      <div class="score-card">
+        <div class="circle" id="fakeCircle">
+          <span id="fakeScore">0%</span>
+        </div>
+        <div>
+          <p class="label">가짜뉴스 의심도</p>
+          <h3 id="riskText">분석 대기</h3>
+        </div>
+      </div>
+
+      <div class="truth-box">
+        <span>진짜 뉴스 가능성</span>
+        <strong id="truthScore">0%</strong>
+      </div>
+
+      <div class="reason-box">
+        <h3>분석 근거</h3>
+        <ul id="reasons"></ul>
+      </div>
+
+      <p class="notice">※ 이 앱은 실제 팩트체크가 아니라 문장 특징을 바탕으로 한 무료 규칙 기반 분석입니다.</p>
+      <button class="reset-btn" id="resetBtn">다시 분석하기</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
